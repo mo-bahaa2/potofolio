@@ -1,2 +1,11 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "../styles/glass-folder.css";
+
+html[lang="ar"] body {
+  font-family: var(--font-cairo), var(--font-geist-sans), system-ui, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}

@@ -1,106 +1,282 @@
-'use client'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import React, { useState, useEffect } from 'react'
-import { HiOutlineHome, HiOutlineUser, HiOutlineBriefcase, HiOutlineFolder, HiOutlineEnvelope } from 'react-icons/hi2'
-import { motion } from 'framer-motion'
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import React, { useState, useEffect } from "react";
+import {
+  HiOutlineHome,
+  HiOutlineUser,
+  HiOutlineSun,
+  HiOutlineMoon,
+} from "react-icons/hi2";
+import { LuComponent, LuFolderCode, LuMessageCircle } from "react-icons/lu";
+import { motion } from "framer-motion";
+import { useApp } from "../../context/AppContext";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const { isDark, toggleTheme, toggleLang, t } = useApp();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const desktopLinkClass = (path) => 
+  const desktopLinkClass = (path) =>
     `block py-2 px-3 rounded-sm md:p-0 transition-all duration-300 ease-in-out border-b-2 ${
-      pathname === path 
-        ? 'text-blue-600 border-blue-600 dark:text-white md:dark:text-blue-400' 
-        : 'text-gray-900 border-transparent hover:border-blue-600 hover:text-blue-600 dark:text-white dark:hover:text-blue-400'
+      pathname === path
+        ? "text-sky-600 border-sky-600 dark:text-blue-400 dark:border-blue-400 font-semibold"
+        : "text-slate-700 border-transparent hover:border-sky-600 hover:text-sky-600 dark:text-slate-200 dark:hover:text-blue-400 dark:hover:border-blue-400"
     }`;
 
   const navItems = [
-    { name: 'Home', path: '/', icon: <HiOutlineHome className="w-[24px] h-[24px] stroke-[1.5]" /> },
-    { name: 'About', path: '/about', icon: <HiOutlineUser className="w-[24px] h-[24px] stroke-[1.5]" /> },
-    { name: 'Services', path: '/services', icon: <HiOutlineBriefcase className="w-[24px] h-[24px] stroke-[1.5]" /> },
-    { name: 'Projects', path: '/projects', icon: <HiOutlineFolder className="w-[24px] h-[24px] stroke-[1.5]" /> },
-    { name: 'Contact', path: '/contact', icon: <HiOutlineEnvelope className="w-[24px] h-[24px] stroke-[1.5]" /> },
+    {
+      key: "home",
+      name: t.nav.home,
+      path: "/",
+      icon: <HiOutlineHome className="w-[21px] h-[21px] stroke-[1.75]" />,
+    },
+    {
+      key: "about",
+      name: t.nav.about,
+      path: "/about",
+      icon: <HiOutlineUser className="w-[21px] h-[21px] stroke-[1.75]" />,
+    },
+    {
+      key: "services",
+      name: t.nav.services,
+      path: "/services",
+      icon: <LuComponent className="w-[20px] h-[20px] stroke-[1.75]" />,
+    },
+    {
+      key: "projects",
+      name: t.nav.projects,
+      path: "/projects",
+      icon: <LuFolderCode className="w-[21px] h-[21px] stroke-[1.75]" />,
+    },
+    {
+      key: "contact",
+      name: t.nav.contact,
+      path: "/contact",
+      icon: <LuMessageCircle className="w-[20px] h-[20px] stroke-[1.75]" />,
+    },
   ];
+
+  const mainDockItems = navItems.filter((item) => item.key !== "contact");
+  const contactItem = navItems.find((item) => item.key === "contact");
+  const isContactActive = mounted && pathname === contactItem.path;
+
+  const ThemeIcon = mounted && isDark ? HiOutlineSun : HiOutlineMoon;
+  const themeAria = mounted && isDark ? t.nav.themeToLight : t.nav.themeToDark;
 
   return (
     <>
       {/* Top Navbar */}
-      <nav className="bg-white border-gray-200 dark:bg-gray-900 relative z-50 md:shadow-none">
-        <div className="max-w-screen-xl flex flex-wrap items-center justify-center md:justify-between mx-auto p-4">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
-            <span className="self-center text-4xl font-semibold whitespace-nowrap text-blue-600 dark:text-white">MB</span>
+      <nav className="bg-white/85 dark:bg-[#0a1024]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 sticky top-0 z-50 transition-colors duration-300">
+        {/* Mobile Top Bar: fixed physical left/center/right so toggles never jump */}
+        <div
+          dir="ltr"
+          className="md:hidden grid grid-cols-3 items-center px-4 py-3 max-w-screen-xl mx-auto"
+        >
+          {/* Left: Theme Toggle */}
+          <div className="flex justify-start">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeAria}
+              title={themeAria}
+              className="w-10 h-10 rounded-full flex items-center justify-center bg-[#EAF0F8] hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-white/10 transition-all active:scale-95 cursor-pointer"
+            >
+              <ThemeIcon className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Center: MB Logo */}
+          <div className="flex justify-center">
+            <Link href="/" className="flex items-center">
+              <span className="text-3xl font-extrabold tracking-tight text-sky-600 dark:text-white">
+                MB
+              </span>
+            </Link>
+          </div>
+
+          {/* Right: Language Toggle */}
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={t.nav.langLabel}
+              title={t.nav.langLabel}
+              className="h-10 min-w-[44px] px-3.5 rounded-full flex items-center justify-center text-xs font-bold tracking-wide bg-[#EAF0F8] hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-white/10 transition-all active:scale-95 cursor-pointer"
+            >
+              {t.nav.langToggle}
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop Navbar */}
+        <div className="hidden md:flex max-w-screen-xl items-center justify-between mx-auto px-6 py-3.5">
+          {/* Start: Logo */}
+          <Link href="/" className="flex items-center">
+            <span className="self-center text-3xl lg:text-4xl font-extrabold tracking-tight whitespace-nowrap text-sky-600 dark:text-white">
+              MB
+            </span>
           </Link>
 
-          {/* Desktop Links */}
-          <div className="hidden md:block w-auto" id="navbar-default">
-            <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
-              {navItems.filter(item => item.name !== 'Contact').map((item) => (
+          {/* Center: Navigation Links */}
+          <ul className="font-medium flex items-center gap-8">
+            {navItems
+              .filter((item) => item.key !== "contact")
+              .map((item) => (
                 <li key={item.path}>
-                  <Link href={item.path} className={mounted ? desktopLinkClass(item.path) : desktopLinkClass('')}>
+                  <Link
+                    href={item.path}
+                    className={
+                      mounted ? desktopLinkClass(item.path) : desktopLinkClass("")
+                    }
+                  >
                     {item.name}
                   </Link>
                 </li>
               ))}
-            </ul>
-          </div>
+          </ul>
 
-          {/* Desktop Connect Me (Hidden on mobile) */}
-          <div className="hidden md:flex items-center">
-            <Link 
-              href="/contact"
-              className="text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-4 py-2 transition"
+          {/* End: Controls + Connect Me CTA */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeAria}
+              title={themeAria}
+              className="w-9 h-9 rounded-full flex items-center justify-center bg-[#EAF0F8] hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-white/10 transition-all active:scale-95 cursor-pointer"
             >
-              Connect Me
+              <ThemeIcon className="w-[18px] h-[18px]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={t.nav.langLabel}
+              title={t.nav.langLabel}
+              className="h-9 px-3 rounded-full flex items-center justify-center text-xs font-bold bg-[#EAF0F8] hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-white/10 transition-all active:scale-95 cursor-pointer"
+            >
+              {t.nav.langToggle}
+            </button>
+
+            <Link
+              href="/contact"
+              className="ms-1 text-white bg-sky-600 hover:bg-sky-700 dark:bg-blue-600 dark:hover:bg-blue-700 font-semibold rounded-xl text-sm px-4 py-2 transition shadow-sm"
+            >
+              {t.nav.connectMe}
             </Link>
           </div>
         </div>
       </nav>
 
-      {/* Floating Glassmorphic Bottom Mobile Navbar */}
-      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md">
-        <div className="flex items-center justify-between px-2 py-2 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/50 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)]">
-          {navItems.map((item) => {
-            const isActive = mounted && pathname === item.path;
-            return (
-              <Link 
-                key={item.path} 
-                href={item.path} 
-                className="relative flex flex-col items-center justify-center w-16 h-14 rounded-2xl z-10 transition-transform active:scale-95"
-                style={{ WebkitTapHighlightColor: 'transparent' }}
-              >
-                {isActive && (
-                  <motion.div 
-                    layoutId="mobile-active-tab" 
-                    className="absolute inset-0 bg-blue-100/80 dark:bg-blue-900/40 rounded-2xl -z-10"
-                    transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                  />
-                )}
-                <div className={`transition-all duration-300 flex flex-col items-center justify-center ${
-                  isActive 
-                    ? 'text-blue-600 dark:text-blue-400 -translate-y-0.5' 
-                    : 'text-gray-500 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-300'
-                }`}>
-                  {item.icon}
-                  <span 
-                    className={`text-[10px] font-semibold mt-1 transition-all duration-300 ${
-                      isActive 
-                        ? 'opacity-100 max-h-4' 
-                        : 'opacity-0 max-h-0 overflow-hidden'
+      {/* Figma × Dev Floating Bottom Mobile Dock */}
+      <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] w-[94%] max-w-[420px]">
+        <div className="flex items-center justify-between gap-1 px-2 py-1.5 bg-white/95 dark:bg-[#14192d]/92 backdrop-blur-xl border border-slate-200/90 dark:border-white/12 rounded-2xl shadow-[0_12px_35px_rgba(15,23,42,0.14)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.55)]">
+          {/* Primary Figma Tool / Page Tabs */}
+          <div className="flex items-center justify-between flex-1 gap-0.5">
+            {mainDockItems.map((item) => {
+              const isActive = mounted && pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className="relative flex flex-col items-center justify-center flex-1 h-[52px] rounded-xl z-10 transition-transform active:scale-95"
+                  style={{ WebkitTapHighlightColor: "transparent" }}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="mobile-active-tab"
+                      className="absolute inset-0.5 rounded-xl bg-[#0D99FF]/12 dark:bg-[#0D99FF]/20 border border-[#0D99FF]/55 dark:border-[#0D99FF]/70 shadow-[0_0_16px_-4px_rgba(13,153,255,0.45)] -z-10"
+                      transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                    >
+                      {/* Figma selection corner handles */}
+                      <span className="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-white dark:bg-[#0d1328] border border-[#0D99FF] rounded-[1px]" />
+                      <span className="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-white dark:bg-[#0d1328] border border-[#0D99FF] rounded-[1px]" />
+                      <span className="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-white dark:bg-[#0d1328] border border-[#0D99FF] rounded-[1px]" />
+                      <span className="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-white dark:bg-[#0d1328] border border-[#0D99FF] rounded-[1px]" />
+                    </motion.div>
+                  )}
+
+                  <div
+                    className={`transition-all duration-200 flex flex-col items-center justify-center ${
+                      isActive
+                        ? "text-[#0284C7] dark:text-[#38BDF8] -translate-y-0.5"
+                        : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                     }`}
                   >
-                    {item.name}
-                  </span>
-                </div>
-              </Link>
-            )
-          })}
+                    {item.icon}
+                    <span
+                      className={`text-[10px] font-semibold leading-none transition-all duration-200 ${
+                        isActive
+                          ? "opacity-100 mt-1 max-h-4"
+                          : "opacity-0 mt-0 max-h-0 overflow-hidden"
+                      }`}
+                    >
+                      {item.name}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Figma Toolbar Vertical Divider */}
+          <div
+            aria-hidden="true"
+            className="w-px h-7 bg-slate-200 dark:bg-white/12 mx-1 shrink-0"
+          />
+
+          {/* Right Pill: Comment / Contact Action (Dev/Action Slot) */}
+          <Link
+            href={contactItem.path}
+            className={`relative flex flex-col items-center justify-center min-w-[56px] px-2.5 h-[52px] rounded-xl z-10 transition-all active:scale-95 ${
+              isContactActive
+                ? "text-white"
+                : "bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-sky-400/50"
+            }`}
+            style={{ WebkitTapHighlightColor: "transparent" }}
+          >
+            {isContactActive && (
+              <motion.div
+                layoutId="mobile-active-tab"
+                className="absolute inset-0.5 rounded-xl bg-[#0D99FF] border border-[#38BDF8] shadow-[0_0_18px_-2px_rgba(13,153,255,0.6)] -z-10"
+                transition={{ type: "spring", stiffness: 340, damping: 28 }}
+              >
+                <span className="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-white border border-[#0D99FF] rounded-[1px]" />
+                <span className="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-white border border-[#0D99FF] rounded-[1px]" />
+                <span className="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-white border border-[#0D99FF] rounded-[1px]" />
+                <span className="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-white border border-[#0D99FF] rounded-[1px]" />
+              </motion.div>
+            )}
+
+            <div className="relative flex flex-col items-center justify-center">
+              <div className="relative">
+                {contactItem.icon}
+                {/* Live availability indicator dot */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-0.5 -end-1 w-2 h-2 rounded-full ring-2 ${
+                    isContactActive
+                      ? "bg-emerald-300 ring-[#0D99FF]"
+                      : "bg-emerald-500 ring-white dark:ring-[#14192d]"
+                  }`}
+                />
+              </div>
+              <span
+                className={`text-[10px] font-semibold leading-none transition-all duration-200 ${
+                  isContactActive
+                    ? "opacity-100 mt-1 max-h-4 text-white"
+                    : "opacity-80 mt-1 max-h-4 text-[9.5px]"
+                }`}
+              >
+                {contactItem.name}
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </>
