@@ -9,3 +9,40 @@ html[lang="ar"] body {
 html[lang="en"] body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+@media (pointer: fine) {
+  html.figma-cursor-active,
+  html.figma-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+.figma-touch-ping {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 9999px;
+  border: 1.5px solid #0d99ff;
+  box-shadow: 0 0 12px rgba(13, 153, 255, 0.45);
+  animation: figma-ping-expand 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.figma-touch-ping-core {
+  position: absolute;
+  inset: 9px;
+  border-radius: 9999px;
+  background: rgba(13, 153, 255, 0.35);
+}
+
+@keyframes figma-ping-expand {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}

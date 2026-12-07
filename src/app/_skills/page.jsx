@@ -18,7 +18,6 @@ import {
   LuPlay,
   LuColumns3,
   LuCode,
-  LuWandSparkles,
   LuFrame,
 } from "react-icons/lu";
 import {
@@ -165,23 +164,39 @@ const SKILL_SECTIONS = [
       { name: "Lovable AI", img: "/image/lovable.svg" },
       { name: "Claude", img: "/image/claude.png" },
       { name: "Google Stitch", Icon: SiGoogle, color: "#4285F4" },
-      { name: "Figma Make", Icon: LuWandSparkles, color: "#a855f7" },
+      { name: "Figma Make", img: "/image/figma-make.png", iconClass: "rounded-md" },
+      { name: "Brono AI", img: "/image/brono-ai.png" },
     ],
   },
 ];
 
-function SkillChip({ item, accent, index }) {
+function SkillChip({ item, accent, index, isSelected, onSelect }) {
   const Icon = item.Icon;
 
   return (
-    <motion.div
+    <motion.button
+      type="button"
+      onClick={() => onSelect(item.name)}
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.25) }}
       whileHover={{ y: -2 }}
-      className={`group relative flex items-center gap-2.5 sm:gap-3 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white dark:bg-[#0c132a]/90 border border-slate-200 dark:border-white/10 shadow-xs dark:shadow-none backdrop-blur-md transition-all duration-300 ${accent.chipHover}`}
+      whileTap={{ scale: 0.96 }}
+      className={`group relative flex items-center gap-2.5 sm:gap-3 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white dark:bg-[#0c132a]/90 border shadow-xs dark:shadow-none backdrop-blur-md transition-all duration-300 cursor-pointer ${
+        isSelected
+          ? "border-[#0D99FF] ring-2 ring-[#0D99FF]/25 shadow-[0_0_18px_-4px_rgba(13,153,255,0.45)]"
+          : `border-slate-200 dark:border-white/10 ${accent.chipHover}`
+      }`}
     >
+      {isSelected && (
+        <>
+          <span className="absolute -top-1 -left-1 w-2 h-2 bg-white dark:bg-[#050a1b] border border-[#0D99FF] rounded-[1px]" />
+          <span className="absolute -top-1 -right-1 w-2 h-2 bg-white dark:bg-[#050a1b] border border-[#0D99FF] rounded-[1px]" />
+          <span className="absolute -bottom-1 -left-1 w-2 h-2 bg-white dark:bg-[#050a1b] border border-[#0D99FF] rounded-[1px]" />
+          <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-white dark:bg-[#050a1b] border border-[#0D99FF] rounded-[1px]" />
+        </>
+      )}
       <div
         className={`flex items-center justify-center w-8 h-8 rounded-lg border shrink-0 transition-transform duration-300 group-hover:scale-105 ${
           item.img
@@ -208,11 +223,17 @@ function SkillChip({ item, accent, index }) {
       <span className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-slate-950 dark:group-hover:text-white transition-colors whitespace-nowrap">
         {item.name}
       </span>
-    </motion.div>
+    </motion.button>
   );
 }
 
-function FigmaSectionFrame({ section, sectionText, itemsLabel }) {
+function FigmaSectionFrame({
+  section,
+  sectionText,
+  itemsLabel,
+  selectedSkill,
+  onSelectSkill,
+}) {
   const handlePos = [
     "-top-1 -left-1",
     "-top-1 -right-1",
@@ -265,6 +286,8 @@ function FigmaSectionFrame({ section, sectionText, itemsLabel }) {
             item={item}
             accent={section.accent}
             index={idx}
+            isSelected={selectedSkill === item.name}
+            onSelect={onSelectSkill}
           />
         ))}
       </div>
@@ -274,7 +297,12 @@ function FigmaSectionFrame({ section, sectionText, itemsLabel }) {
 
 export default function Skills() {
   const [activeTab, setActiveTab] = useState("all");
+  const [selectedSkill, setSelectedSkill] = useState(null);
   const { t, isDark } = useApp();
+
+  const handleSelectSkill = (name) => {
+    setSelectedSkill((prev) => (prev === name ? null : name));
+  };
 
   const filterTabs = [
     { id: "all", label: t.skills.allTab },
@@ -389,6 +417,8 @@ export default function Skills() {
                 section={section}
                 sectionText={t.skills.sections[section.id]}
                 itemsLabel={t.skills.itemsLabel}
+                selectedSkill={selectedSkill}
+                onSelectSkill={handleSelectSkill}
               />
             ))}
           </AnimatePresence>

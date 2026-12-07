@@ -9,17 +9,38 @@ import {
   HiOutlineSun,
   HiOutlineMoon,
 } from "react-icons/hi2";
-import { LuComponent, LuFolderCode, LuMessageCircle } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { LuComponent, LuFolderCode, LuMessageCircle, LuArrowUp } from "react-icons/lu";
+import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { useApp } from "../../context/AppContext";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
   const { isDark, toggleTheme, toggleLang, t } = useApp();
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     setMounted(true);
+
+    const handleScroll = () => {
+      const y = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setShowScrollTop(y > 320);
+      setScrollPct(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const desktopLinkClass = (path) =>
@@ -85,7 +106,7 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label={themeAria}
               title={themeAria}
-              className="w-10 h-10 rounded-full flex items-center justify-center bg-[#EAF0F8] hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-white/10 transition-all active:scale-95 cursor-pointer"
+              className="w-10 h-10 rounded-full flex items-center justify-center bg-[#EAF0F8] hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white border border-slate-200 dark:border-white/10 transition-all active:scale-95 cursor-pointer"
             >
               <ThemeIcon className="w-5 h-5" />
             </button>
@@ -148,7 +169,7 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label={themeAria}
               title={themeAria}
-              className="w-9 h-9 rounded-full flex items-center justify-center bg-[#EAF0F8] hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-white/10 transition-all active:scale-95 cursor-pointer"
+              className="w-9 h-9 rounded-full flex items-center justify-center bg-[#EAF0F8] hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white border border-slate-200 dark:border-white/10 transition-all active:scale-95 cursor-pointer"
             >
               <ThemeIcon className="w-[18px] h-[18px]" />
             </button>
@@ -171,7 +192,57 @@ export default function Navbar() {
             </Link>
           </div>
         </div>
+
+        {/* Figma Scroll Progress Bar */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX }}
+          className="h-[2px] w-full origin-left bg-gradient-to-r from-[#0D99FF] via-cyan-400 to-[#A259FF]"
+        />
       </nav>
+
+      {/* Mobile Floating Back-to-Top Circular Progress Ring */}
+      <AnimatePresence>
+        {mounted && showScrollTop && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, scale: 0.75, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.75, y: 12 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Back to top"
+            className="md:hidden fixed bottom-[84px] end-4 z-[95] w-11 h-11 rounded-full bg-white/95 dark:bg-[#14192d]/95 backdrop-blur-md shadow-lg border border-slate-200 dark:border-white/15 flex items-center justify-center text-sky-600 dark:text-cyan-300 active:scale-90 transition-transform cursor-pointer"
+          >
+            <svg
+              className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+              viewBox="0 0 44 44"
+            >
+              <circle
+                cx="22"
+                cy="22"
+                r="19"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.15"
+                strokeWidth="2.5"
+              />
+              <circle
+                cx="22"
+                cy="22"
+                r="19"
+                fill="none"
+                stroke="#0D99FF"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeDasharray={119.38}
+                strokeDashoffset={119.38 * (1 - scrollPct)}
+              />
+            </svg>
+            <LuArrowUp className="w-4 h-4 relative z-10" />
+          </motion.button>
+        )}
+      </AnimatePresence>
 
       {/* Figma × Dev Floating Bottom Mobile Dock */}
       <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] w-[94%] max-w-[420px]">

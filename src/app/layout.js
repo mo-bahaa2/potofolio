@@ -2,6 +2,8 @@ import { Geist, Geist_Mono, Cairo } from "next/font/google";
 import "./globals.css";
 import Navbar from "./_Navbar/Page";
 import SplashScreen from "../components/SplashScreen";
+import FigmaCursor from "../components/FigmaCursor";
+import MobileTouchPing from "../components/MobileTouchPing";
 import { AppProvider } from "../context/AppContext";
 
 const geistSans = Geist({
@@ -57,6 +59,8 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} antialiased pb-24 md:pb-0 bg-[#F4F7FB] text-slate-900 dark:bg-[#020618] dark:text-white transition-colors duration-300 overflow-x-hidden max-w-full`}
       >
         <AppProvider>
+          <FigmaCursor />
+          <MobileTouchPing />
           <SplashScreen />
           <Navbar />
           {children}

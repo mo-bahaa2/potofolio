@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
@@ -127,6 +127,7 @@ function DevModePreview() {
 }
 
 function ProcessStations({ label, stations, tone = "violet", isAr = false }) {
+  const [selectedStep, setSelectedStep] = useState(null);
   const styles =
     tone === "violet"
       ? {
@@ -150,38 +151,58 @@ function ProcessStations({ label, stations, tone = "violet", isAr = false }) {
       </div>
 
       <div className={`relative border-s-2 border-dashed ${styles.line} ms-3 ps-4 space-y-2.5`}>
-        {stations.map((station) => (
-          <div
-            key={station.step}
-            className={`relative rounded-xl border p-3 transition-colors duration-200 ${styles.card}`}
-          >
-            {/* Connected Node Badge on the dashed Figma flow line */}
-            <span
-              className={`absolute -start-[29px] top-3 w-6 h-6 rounded-full text-[10px] font-mono font-bold flex items-center justify-center shadow-xs ${styles.node}`}
+        {stations.map((station) => {
+          const isSelected = selectedStep === station.step;
+          return (
+            <div
+              key={station.step}
+              onClick={() =>
+                setSelectedStep((prev) =>
+                  prev === station.step ? null : station.step
+                )
+              }
+              className={`relative rounded-xl border p-3 transition-all duration-200 cursor-pointer active:scale-[0.99] ${
+                isSelected
+                  ? "border-[#0D99FF] ring-2 ring-[#0D99FF]/20 bg-white dark:bg-[#0b132b]"
+                  : styles.card
+              }`}
             >
-              {station.step}
-            </span>
+              {isSelected && (
+                <>
+                  <span className="absolute -top-1 -left-1 w-2 h-2 bg-white dark:bg-[#080d20] border border-[#0D99FF] rounded-[1px]" />
+                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-white dark:bg-[#080d20] border border-[#0D99FF] rounded-[1px]" />
+                  <span className="absolute -bottom-1 -left-1 w-2 h-2 bg-white dark:bg-[#080d20] border border-[#0D99FF] rounded-[1px]" />
+                  <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-white dark:bg-[#080d20] border border-[#0D99FF] rounded-[1px]" />
+                </>
+              )}
+              {/* Connected Node Badge on the dashed Figma flow line */}
+              <span
+                className={`absolute -start-[29px] top-3 w-6 h-6 rounded-full text-[10px] font-mono font-bold flex items-center justify-center shadow-xs ${styles.node}`}
+              >
+                {station.step}
+              </span>
 
-            <div className="flex flex-col gap-1">
-              <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                {station.title}
-              </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                {station.desc}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {station.chips.map((chip) => (
-                  <span
-                    key={chip}
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-medium border ${styles.chip}`}
-                  >
-                    {chip}
-                  </span>
-                ))}
+              <div className="flex flex-col gap-1">
+                <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                  {station.title}
+                </h4>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {station.desc}
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {station.chips.map((chip) => (
+                    <span
+                      key={chip}
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-medium border ${styles.chip}`}
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
