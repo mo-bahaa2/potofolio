@@ -299,6 +299,7 @@ export default function Projects({ isHome = false }) {
                 const CardContent = (
                   <motion.div
                     key={item.id}
+                    data-cursor-label={item.title}
                     initial={{ opacity: 0, x: isAr ? 20 : -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -485,6 +486,7 @@ export default function Projects({ isHome = false }) {
               {filteredProjects.map((project) => (
                 <motion.div
                   key={project.id}
+                  data-cursor-label={isAr ? project.nameAr : project.name}
                   layout
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}

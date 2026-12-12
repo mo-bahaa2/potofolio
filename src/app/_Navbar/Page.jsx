@@ -76,6 +76,12 @@ export default function Navbar() {
       icon: <LuFolderCode className="w-[21px] h-[21px] stroke-[1.75]" />,
     },
     {
+      key: "vault",
+      name: t.nav.vault,
+      path: "/vault",
+      icon: <HiOutlineHome className="w-[21px] h-[21px] stroke-[1.75]" />,
+    },
+    {
       key: "contact",
       name: t.nav.contact,
       path: "/contact",
@@ -83,7 +89,9 @@ export default function Navbar() {
     },
   ];
 
-  const mainDockItems = navItems.filter((item) => item.key !== "contact");
+  const mainDockItems = navItems.filter(
+    (item) => item.key !== "contact" && item.key !== "vault"
+  );
   const contactItem = navItems.find((item) => item.key === "contact");
   const isContactActive = mounted && pathname === contactItem.path;
 

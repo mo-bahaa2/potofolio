@@ -304,6 +304,7 @@ export default function SelectedWorksAndHonors() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-14 gap-x-8 justify-items-center relative z-10">
         {/* FOLDER 1: PROJECTS */}
         <motion.div
+          data-cursor-label={t.selectedWorks.folders.projects.label}
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -343,6 +344,7 @@ export default function SelectedWorksAndHonors() {
 
         {/* FOLDER 2: CERTIFICATES */}
         <motion.div
+          data-cursor-label={t.selectedWorks.folders.certificates.label}
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -384,6 +386,7 @@ export default function SelectedWorksAndHonors() {
 
         {/* FOLDER 3: AWARDS */}
         <motion.div
+          data-cursor-label={t.selectedWorks.folders.awards.label}
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

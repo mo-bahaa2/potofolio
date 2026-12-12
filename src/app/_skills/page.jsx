@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LuWorkflow,
@@ -19,6 +20,9 @@ import {
   LuColumns3,
   LuCode,
   LuFrame,
+  LuArrowRight,
+  LuArrowLeft,
+  LuSparkles,
 } from "react-icons/lu";
 import {
   SiFigma,
@@ -176,6 +180,7 @@ function SkillChip({ item, accent, index, isSelected, onSelect }) {
   return (
     <motion.button
       type="button"
+      data-cursor-label={item.name}
       onClick={() => onSelect(item.name)}
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -298,7 +303,8 @@ function FigmaSectionFrame({
 export default function Skills() {
   const [activeTab, setActiveTab] = useState("all");
   const [selectedSkill, setSelectedSkill] = useState(null);
-  const { t, isDark } = useApp();
+  const { t, isDark, isAr } = useApp();
+  const VaultArrow = isAr ? LuArrowLeft : LuArrowRight;
 
   const handleSelectSkill = (name) => {
     setSelectedSkill((prev) => (prev === name ? null : name));
@@ -422,6 +428,25 @@ export default function Skills() {
               />
             ))}
           </AnimatePresence>
+        </div>
+
+        {/* Bottom Vault Link Bar */}
+        <div className="px-4 py-3.5 sm:px-6 bg-white/90 dark:bg-[#0a1026]/95 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <LuSparkles className="w-4 h-4 text-[#0D99FF] shrink-0" />
+            <span>
+              {isAr
+                ? "عايز تشوف روابط مواقع الـ UI Components وأدوات الـ Vibe Coding؟"
+                : "Looking for UI component libraries & Vibe Coding tools?"}
+            </span>
+          </div>
+          <Link
+            href="/vault"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#0D99FF] hover:bg-sky-600 text-white text-xs font-semibold transition shadow-sm"
+          >
+            <span>{t.skills.vaultCta}</span>
+            <VaultArrow className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
     </div>

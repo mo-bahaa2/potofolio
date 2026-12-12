@@ -245,6 +245,7 @@ export default function Services() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         {/* CARD 1: UI/UX DESIGN (Figma Style) */}
         <motion.div
+          data-cursor-label={uiuxService.title}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -299,6 +300,7 @@ export default function Services() {
 
         {/* CARD 2: FRONT-END DEVELOPMENT (Dev Mode Style) */}
         <motion.div
+          data-cursor-label={devService.title}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -353,6 +355,7 @@ export default function Services() {
 
         {/* CARD 3: FULL-WIDTH END-TO-END FREELANCE BRIDGE */}
         <motion.div
+          data-cursor-label={freelanceService.title}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

@@ -8,6 +8,7 @@ export default function FigmaCursor() {
   const [visible, setVisible] = useState(false);
   const [isPointer, setIsPointer] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
+  const [customLabel, setCustomLabel] = useState("");
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)");
@@ -31,6 +32,10 @@ export default function FigmaCursor() {
       targetX = e.clientX;
       targetY = e.clientY;
       setVisible(true);
+
+      const labeledEl = e.target?.closest?.("[data-cursor-label]");
+      const nextLabel = labeledEl?.getAttribute?.("data-cursor-label") || "";
+      setCustomLabel((prev) => (prev === nextLabel ? prev : nextLabel));
 
       const interactive = e.target?.closest?.(
         'a, button, input, textarea, select, [role="button"], [tabindex]:not([tabindex="-1"]), .cursor-pointer'
@@ -66,6 +71,9 @@ export default function FigmaCursor() {
 
   if (!enabled) return null;
 
+  const pillText = customLabel || (isPointer ? "Click" : "You");
+  const isHighlighted = Boolean(customLabel) || isPointer;
+
   return (
     <div
       ref={cursorRef}
@@ -77,7 +85,7 @@ export default function FigmaCursor() {
     >
       <div
         className={`relative transition-transform duration-150 ease-out origin-top-left ${
-          isPressed ? "scale-90" : isPointer ? "scale-110" : "scale-100"
+          isPressed ? "scale-90" : isHighlighted ? "scale-105" : "scale-100"
         }`}
       >
         {/* Classic Figma Multiplayer Cursor SVG */}
@@ -91,7 +99,7 @@ export default function FigmaCursor() {
         >
           <path
             d="M2.2 1.8L20.2 11.2L11.7 13.6L8.2 21.8L2.2 1.8Z"
-            fill={isPointer ? "#A259FF" : "#0D99FF"}
+            fill={isHighlighted ? "#A259FF" : "#0D99FF"}
             stroke="#FFFFFF"
             strokeWidth="1.8"
             strokeLinejoin="round"
@@ -100,12 +108,12 @@ export default function FigmaCursor() {
 
         {/* Figma Multiplayer Name / Context Pill */}
         <div
-          dir="ltr"
-          className={`absolute left-4 top-4 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold text-white whitespace-nowrap shadow-md border border-white/25 transition-colors duration-150 ${
-            isPointer ? "bg-[#A259FF]" : "bg-[#0D99FF]"
+          dir="auto"
+          className={`absolute left-4 top-4 max-w-[170px] truncate px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold text-white whitespace-nowrap shadow-md border border-white/25 transition-colors duration-150 ${
+            isHighlighted ? "bg-[#A259FF]" : "bg-[#0D99FF]"
           }`}
         >
-          {isPointer ? "Click" : "You"}
+          {pillText}
         </div>
       </div>
     </div>
