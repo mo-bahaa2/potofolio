@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+/* Geist loads from Google Fonts, not from Velox (SIL Open Font License 1.1). */
+
+.arjuna-button {
+  --arjuna-pill-width: 240px;
+  --arjuna-pill-height: 66px;
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--arjuna-pill-width) + 20px);
+  height: calc(var(--arjuna-pill-height) - 2px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--vx-action-radius, 100px);
+  background: transparent;
+  color: var(--vx-action-text, #fff);
+  font: 600 var(--vx-body-size, 18px)/1.2 var(--vx-font-body, "Geist", sans-serif);
+  letter-spacing: var(--vx-body-tracking, -.02em);
+  cursor: pointer;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+.arjuna-button *, .arjuna-button *::before, .arjuna-button *::after { box-sizing: border-box; }
+/* Centered with auto margins, not translate: Motion owns this element's transform (scale). */
+.arjuna-button__bg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--arjuna-pill-width);
+  height: var(--arjuna-pill-height);
+  background: var(--vx-action-bg, #000);
+  border-radius: var(--vx-action-radius, 1000px);
+  box-shadow: 0 16px 20px -12px rgba(0,0,0,.38), 0 6px 6px -4px rgba(0,0,0,.25), inset 0 0 12px 6px rgba(255,255,255,.3);
+  overflow: hidden;
+  transform: scale(1);
+}
+.arjuna-button__mask { position: relative; height: 50px; overflow: hidden; pointer-events: none; }
+.arjuna-button__label { display: flex; height: 50px; align-items: center; white-space: nowrap; transform: translateY(0px); }
+.arjuna-button__overlay { position: absolute; top: calc(50% - 25px); right: 0; left: 0; height: 50px; pointer-events: none; }
+.arjuna-button__circle {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 25px);
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 83px;
+  overflow: hidden;
+  opacity: 0;
+  filter: blur(5px);
+}
+.arjuna-button__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.arjuna-button__you { background: var(--vx-action-text, #fff); color: var(--vx-action-bg, #000); font-size: 12px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.arjuna-button__plus { position: absolute; left: 50%; top: 50%; opacity: 0; transform: translate(-50%, -50%) translate(0px, 16.2px); }
+.arjuna-button__hover-label { position: absolute; top: 50%; left: 50%; white-space: nowrap; visibility: hidden; transform: translate(0px, -50%); }
+.arjuna-button__hover-label > span { display: inline-block; }

@@ -1,14 +1,16 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaLinkedin, FaBehance } from "react-icons/fa";
 import { useApp } from "../../context/AppContext";
+import { ArjunaButton } from "../../components/velox/arjuna-button/ArjunaButton";
 
 export default function Contact() {
+  const formRef = useRef(null);
   const [submitted, setSubmitted] = useState(false);
   const [selectedService, setSelectedService] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const { t, isAr } = useApp();
+  const { t, isAr, isDark } = useApp();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -100,6 +102,7 @@ export default function Contact() {
 
         {/* Contact Form */}
         <motion.form
+          ref={formRef}
           initial={{ x: isAr ? -50 : 50, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.6 }}
@@ -217,12 +220,24 @@ export default function Contact() {
             className="w-full px-4 py-3 rounded-xl bg-[#EAF0F8] dark:bg-[#1b1e3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-400 text-base outline-none border border-transparent focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 dark:focus:ring-cyan-500 transition resize-none"
           />
 
-          <button
-            type="submit"
-            className="bg-sky-600 hover:bg-sky-700 dark:bg-cyan-500 dark:hover:bg-cyan-600 text-white transition w-full py-3.5 rounded-xl font-bold text-base hover:cursor-pointer hover:shadow-lg hover:scale-[1.02] active:scale-95 min-h-[48px]"
-          >
-            {t.contact.submit}
-          </button>
+          <div dir="ltr" className="flex justify-center pt-1">
+            <ArjunaButton
+              label={t.contact.submit}
+              hoverLabel={isAr ? "يلا نتكلم!" : "LET'S TALK!"}
+              accessibleLabel={t.contact.submit}
+              avatarSrc="/me.png"
+              onClick={() => formRef.current?.requestSubmit()}
+              style={{
+                "--arjuna-pill-width": "270px",
+                "--arjuna-pill-height": "58px",
+                "--vx-action-bg": isDark ? "#0891b2" : "#0284c7",
+                "--vx-action-text": "#ffffff",
+                "--vx-font-body": isAr
+                  ? "var(--font-cairo), sans-serif"
+                  : "var(--font-geist-sans), sans-serif",
+              }}
+            />
+          </div>
         </motion.form>
       </div>
     </div>

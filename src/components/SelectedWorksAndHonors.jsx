@@ -329,7 +329,7 @@ export default function SelectedWorksAndHonors() {
           <button
             type="button"
             onClick={goToProjects}
-            className="mt-5 text-xs font-semibold text-sky-700 hover:text-sky-600 dark:text-cyan-400 dark:hover:text-cyan-300 transition-colors flex items-center gap-1.5 group cursor-pointer"
+            className="mt-4 min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold text-sky-700 hover:text-sky-600 dark:text-cyan-400 dark:hover:text-cyan-300 transition-colors flex items-center gap-1.5 group cursor-pointer"
           >
             <span>{t.selectedWorks.folders.projects.cta}</span>
             <span
@@ -369,7 +369,7 @@ export default function SelectedWorksAndHonors() {
           <button
             type="button"
             onClick={() => setModalType("certificates")}
-            className="mt-5 text-xs font-semibold text-sky-700 hover:text-sky-600 dark:text-cyan-400 dark:hover:text-cyan-300 transition-colors flex items-center gap-1.5 group cursor-pointer"
+            className="mt-4 min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold text-sky-700 hover:text-sky-600 dark:text-cyan-400 dark:hover:text-cyan-300 transition-colors flex items-center gap-1.5 group cursor-pointer"
           >
             <span>
               {t.selectedWorks.folders.certificates.cta(certificatesList.length)}
@@ -411,7 +411,7 @@ export default function SelectedWorksAndHonors() {
           <button
             type="button"
             onClick={() => setModalType("awards")}
-            className="mt-5 text-xs font-semibold text-sky-700 hover:text-sky-600 dark:text-cyan-400 dark:hover:text-cyan-300 transition-colors flex items-center gap-1.5 group cursor-pointer"
+            className="mt-4 min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold text-sky-700 hover:text-sky-600 dark:text-cyan-400 dark:hover:text-cyan-300 transition-colors flex items-center gap-1.5 group cursor-pointer"
           >
             <span>{t.selectedWorks.folders.awards.cta(awardsList.length)}</span>
             <span

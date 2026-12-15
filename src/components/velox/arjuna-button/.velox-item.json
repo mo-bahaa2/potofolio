@@ -1,0 +1,27 @@
+{
+  "item": "component.arjuna.button",
+  "name": "Book a Call Button",
+  "target": "react-nextjs",
+  "design": null,
+  "settings": {},
+  "prompt_sha256": "df2d9a011b58cd60d0d77d71f5c0c44b40c37775f534246a0759ab5942858262",
+  "files": [
+    {
+      "path": "ArjunaButton.tsx",
+      "sha256": "f8b448b0d26a71d41e117e5938a64c758d2050d61cd3f6a4d15c1d02168ebf55"
+    },
+    {
+      "path": "ArjunaButton.css",
+      "sha256": "f5c8aac9b06c837c5bdd23a4d3689117578a13daeefbbc61dd1b0fcef12eda3d"
+    },
+    {
+      "path": "initArjunaButton.js",
+      "sha256": "b57dc031426f3e205f40939300a77d6e2d7129bc9b5c9773bb8f46c578d7edb7"
+    },
+    {
+      "path": "initArjunaButton.d.ts",
+      "sha256": "5251bdb52cc901773403a6ff1da825e0821bed6cb5c0dc80cfdb1872669affa5"
+    }
+  ],
+  "cli": "1.1.1"
+}
