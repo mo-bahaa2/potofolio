@@ -9,7 +9,13 @@ import {
   HiOutlineSun,
   HiOutlineMoon,
 } from "react-icons/hi2";
-import { LuComponent, LuFolderCode, LuMessageCircle, LuArrowUp } from "react-icons/lu";
+import {
+  LuComponent,
+  LuFolderCode,
+  LuMessageCircle,
+  LuArrowUp,
+  LuSparkles,
+} from "react-icons/lu";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { useApp } from "../../context/AppContext";
 
@@ -79,7 +85,7 @@ export default function Navbar() {
       key: "vault",
       name: t.nav.vault,
       path: "/vault",
-      icon: <HiOutlineHome className="w-[21px] h-[21px] stroke-[1.75]" />,
+      icon: <LuSparkles className="w-[19px] h-[19px] stroke-[1.75]" />,
     },
     {
       key: "contact",
@@ -92,6 +98,8 @@ export default function Navbar() {
   const mainDockItems = navItems.filter(
     (item) => item.key !== "contact" && item.key !== "vault"
   );
+  const vaultItem = navItems.find((item) => item.key === "vault");
+  const isVaultActive = mounted && pathname === vaultItem.path;
   const contactItem = navItems.find((item) => item.key === "contact");
   const isContactActive = mounted && pathname === contactItem.path;
 
@@ -309,53 +317,75 @@ export default function Navbar() {
             className="w-px h-7 bg-slate-200 dark:bg-white/12 mx-1 shrink-0"
           />
 
-          {/* Right Pill: Comment / Contact Action (Dev/Action Slot) */}
-          <Link
-            href={contactItem.path}
-            className={`relative flex flex-col items-center justify-center min-w-[56px] px-2.5 h-[52px] rounded-xl z-10 transition-all active:scale-95 ${
-              isContactActive
-                ? "text-white"
-                : "bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-sky-400/50"
-            }`}
-            style={{ WebkitTapHighlightColor: "transparent" }}
-          >
-            {isContactActive && (
-              <motion.div
-                layoutId="mobile-active-tab"
-                className="absolute inset-0.5 rounded-xl bg-[#0D99FF] border border-[#38BDF8] shadow-[0_0_18px_-2px_rgba(13,153,255,0.6)] -z-10"
-                transition={{ type: "spring", stiffness: 340, damping: 28 }}
-              >
-                <span className="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-white border border-[#0D99FF] rounded-[1px]" />
-                <span className="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-white border border-[#0D99FF] rounded-[1px]" />
-                <span className="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-white border border-[#0D99FF] rounded-[1px]" />
-                <span className="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-white border border-[#0D99FF] rounded-[1px]" />
-              </motion.div>
-            )}
-
-            <div className="relative flex flex-col items-center justify-center">
-              <div className="relative">
-                {contactItem.icon}
-                {/* Live availability indicator dot */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute -top-0.5 -end-1 w-2 h-2 rounded-full ring-2 ${
-                    isContactActive
-                      ? "bg-emerald-300 ring-[#0D99FF]"
-                      : "bg-emerald-500 ring-white dark:ring-[#14192d]"
-                  }`}
+          {/* Right Pill: Vault + Contact Actions (Figma UI3 Right Cluster) */}
+          <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 shrink-0">
+            {/* Vault (AI & UI Library) */}
+            <Link
+              href={vaultItem.path}
+              className={`relative flex flex-col items-center justify-center min-w-[46px] px-2 h-[48px] rounded-[10px] z-10 transition-all active:scale-95 ${
+                isVaultActive
+                  ? "text-white"
+                  : "text-violet-600 dark:text-violet-300 hover:text-violet-700 dark:hover:text-white"
+              }`}
+              style={{ WebkitTapHighlightColor: "transparent" }}
+            >
+              {isVaultActive && (
+                <motion.div
+                  layoutId="mobile-active-tab"
+                  className="absolute inset-0 rounded-[10px] bg-[#A259FF] border border-violet-300 shadow-[0_0_16px_-2px_rgba(162,89,255,0.6)] -z-10"
+                  transition={{ type: "spring", stiffness: 340, damping: 28 }}
                 />
-              </div>
+              )}
+              {vaultItem.icon}
               <span
-                className={`text-[10px] font-semibold leading-none transition-all duration-200 ${
-                  isContactActive
-                    ? "opacity-100 mt-1 max-h-4 text-white"
-                    : "opacity-80 mt-1 max-h-4 text-[9.5px]"
+                className={`text-[9px] font-semibold leading-none mt-1 ${
+                  isVaultActive ? "text-white" : "opacity-90"
                 }`}
               >
-                {contactItem.name}
+                {vaultItem.name}
               </span>
-            </div>
-          </Link>
+            </Link>
+
+            {/* Contact */}
+            <Link
+              href={contactItem.path}
+              className={`relative flex flex-col items-center justify-center min-w-[46px] px-2 h-[48px] rounded-[10px] z-10 transition-all active:scale-95 ${
+                isContactActive
+                  ? "text-white"
+                  : "text-slate-700 dark:text-slate-200 hover:text-sky-600"
+              }`}
+              style={{ WebkitTapHighlightColor: "transparent" }}
+            >
+              {isContactActive && (
+                <motion.div
+                  layoutId="mobile-active-tab"
+                  className="absolute inset-0 rounded-[10px] bg-[#0D99FF] border border-[#38BDF8] shadow-[0_0_16px_-2px_rgba(13,153,255,0.6)] -z-10"
+                  transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                />
+              )}
+
+              <div className="relative flex flex-col items-center justify-center">
+                <div className="relative">
+                  {contactItem.icon}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -top-0.5 -end-1 w-2 h-2 rounded-full ring-2 ${
+                      isContactActive
+                        ? "bg-emerald-300 ring-[#0D99FF]"
+                        : "bg-emerald-500 ring-slate-100 dark:ring-[#1e253b]"
+                    }`}
+                  />
+                </div>
+                <span
+                  className={`text-[9px] font-semibold leading-none mt-1 ${
+                    isContactActive ? "text-white" : "opacity-85"
+                  }`}
+                >
+                  {contactItem.name}
+                </span>
+              </div>
+            </Link>
+          </div>
         </div>
       </div>
     </>

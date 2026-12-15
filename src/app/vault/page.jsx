@@ -152,6 +152,7 @@ export default function VaultPage() {
         item.descEn,
         item.badge,
         item.hasMcp ? "mcp" : "",
+        item.isNew ? "new جديد" : "",
         ...item.tags,
       ]
         .join(" ")
@@ -366,6 +367,11 @@ export default function VaultPage() {
                                 >
                                   <LuPlug className="w-2.5 h-2.5" />
                                   MCP
+                                </span>
+                              )}
+                              {item.isNew && (
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-rose-100 text-rose-700 border border-rose-300 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-400/40">
+                                  NEW
                                 </span>
                               )}
                             </div>

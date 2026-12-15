@@ -447,7 +447,7 @@ export default function Skills() {
             <span>{t.skills.vaultCta}</span>
             <VaultArrow className="w-3.5 h-3.5" />
           </Link>
-        </div>
+          </div>
       </div>
     </div>
   );
