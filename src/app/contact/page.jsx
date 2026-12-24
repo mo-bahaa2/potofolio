@@ -8,9 +8,62 @@ import { ArjunaButton } from "../../components/velox/arjuna-button/ArjunaButton"
 export default function Contact() {
   const formRef = useRef(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [selectedService, setSelectedService] = useState("");
+  const [message, setMessage] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const { t, isAr, isDark } = useApp();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErrorMsg("");
+
+    if (!selectedService) {
+      setErrorMsg(
+        isAr ? "من فضلك اختر الخدمة المطلوبة." : "Please select a service."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const apiBase =
+        process.env.NEXT_PUBLIC_API_URL ||
+        "https://train-bice-nine.vercel.app";
+      const res = await fetch(`${apiBase}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          service: selectedService,
+          message: message.trim(),
+        }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.detail || "Request failed");
+      }
+
+      setSubmitted(true);
+      setName("");
+      setEmail("");
+      setSelectedService("");
+      setMessage("");
+    } catch (err) {
+      setErrorMsg(
+        isAr
+          ? `حصلت مشكلة أثناء الإرسال: ${err.message}`
+          : `Failed to send message: ${err.message}`
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -106,14 +159,14 @@ export default function Contact() {
           initial={{ x: isAr ? -50 : 50, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.6 }}
-          onSubmit={() => setSubmitted(true)}
-          action="https://formspree.io/f/xldjajno"
-          method="POST"
+          onSubmit={handleSubmit}
           className="bg-white dark:bg-[#0e1229] p-5 sm:p-6 rounded-2xl w-full max-w-md mx-auto md:mx-0 space-y-4 shadow-sm dark:shadow-lg border border-slate-200 dark:border-white/5"
         >
           <input
             type="text"
             name="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             placeholder={t.contact.namePlaceholder}
             required
             className="w-full px-4 py-3 rounded-xl bg-[#EAF0F8] dark:bg-[#1b1e3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-400 text-base outline-none border border-transparent focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 dark:focus:ring-cyan-500 transition min-h-[46px]"
@@ -121,6 +174,8 @@ export default function Contact() {
           <input
             type="email"
             name="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder={t.contact.emailPlaceholder}
             required
             className="w-full px-4 py-3 rounded-xl bg-[#EAF0F8] dark:bg-[#1b1e3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-400 text-base outline-none border border-transparent focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 dark:focus:ring-cyan-500 transition min-h-[46px]"
@@ -214,18 +269,33 @@ export default function Contact() {
 
           <textarea
             name="message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
             placeholder={t.contact.messagePlaceholder}
             rows="5"
             required
             className="w-full px-4 py-3 rounded-xl bg-[#EAF0F8] dark:bg-[#1b1e3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-400 text-base outline-none border border-transparent focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 dark:focus:ring-cyan-500 transition resize-none"
           />
 
+          {errorMsg && (
+            <p className="text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-xl px-3 py-2">
+              {errorMsg}
+            </p>
+          )}
+
           <div dir="ltr" className="flex justify-center pt-1">
             <ArjunaButton
-              label={t.contact.submit}
+              label={
+                submitting
+                  ? isAr
+                    ? "جاري الإرسال..."
+                    : "Sending..."
+                  : t.contact.submit
+              }
               hoverLabel={isAr ? "يلا نتكلم!" : "LET'S TALK!"}
               accessibleLabel={t.contact.submit}
               avatarSrc="/me.png"
+              disabled={submitting}
               onClick={() => formRef.current?.requestSubmit()}
               style={{
                 "--arjuna-pill-width": "270px",

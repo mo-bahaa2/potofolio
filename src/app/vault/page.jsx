@@ -25,10 +25,12 @@ import {
   LuFrame,
   LuChevronDown,
   LuPlug,
+  LuSend,
 } from "react-icons/lu";
 import { SiGoogle } from "react-icons/si";
 import { VAULT_RESOURCES } from "../../data/vaultResources";
 import { useApp } from "../../context/AppContext";
+import FigJamSubmitButton from "../../components/FigJamSubmitButton";
 
 const ICON_MAP = {
   code: { Icon: LuCode, color: "text-sky-600 dark:text-cyan-400" },
@@ -58,15 +60,86 @@ const TONE_BADGES = {
 };
 
 const SAVED_STORAGE_KEY = "portfolio_vault_saved";
+const INITIAL_VISIBLE = 6; // 2 rows on 3-column desktop grid
 
 export default function VaultPage() {
   const { t, isAr, isDark } = useApp();
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const [savedIds, setSavedIds] = useState([]);
   const [copiedId, setCopiedId] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
   const [expandedSetupIds, setExpandedSetupIds] = useState([]);
+
+  // Tool Suggestion form state
+  const [suggestSubmitted, setSuggestSubmitted] = useState(false);
+  const [suggestSubmitting, setSuggestSubmitting] = useState(false);
+  const [suggestError, setSuggestError] = useState("");
+  const [suggestName, setSuggestName] = useState("");
+  const [suggestUrl, setSuggestUrl] = useState("");
+  const [suggestType, setSuggestType] = useState("");
+  const [suggestNote, setSuggestNote] = useState("");
+  const [isSuggestOpen, setIsSuggestOpen] = useState(false);
+
+  const handleSuggestSubmit = async (e) => {
+    e.preventDefault();
+    setSuggestError("");
+
+    if (!suggestType) {
+      setSuggestError(
+        isAr ? "من فضلك اختر نوع الأداة الأول." : "Please select a tool category."
+      );
+      return;
+    }
+
+    setSuggestSubmitting(true);
+    try {
+      const apiBase =
+        process.env.NEXT_PUBLIC_API_URL ||
+        "https://train-bice-nine.vercel.app";
+      const res = await fetch(`${apiBase}/api/suggestions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contributor_name: suggestName.trim(),
+          tool_url: suggestUrl.trim(),
+          tool_category: suggestType,
+          tool_note: suggestNote.trim() || null,
+        }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.detail || "Request failed");
+      }
+
+      setSuggestSubmitted(true);
+      setSuggestName("");
+      setSuggestUrl("");
+      setSuggestType("");
+      setSuggestNote("");
+    } catch (err) {
+      setSuggestError(
+        isAr
+          ? `حصلت مشكلة أثناء الإرسال: ${err.message}`
+          : `Failed to submit suggestion: ${err.message}`
+      );
+    } finally {
+      setSuggestSubmitting(false);
+    }
+  };
+
+  useEffect(() => {
+    setShowAll(false);
+  }, [activeCategory, searchQuery]);
+
+  useEffect(() => {
+    if (suggestSubmitted) {
+      const timer = setTimeout(() => setSuggestSubmitted(false), 3500);
+      return () => clearTimeout(timer);
+    }
+  }, [suggestSubmitted]);
 
   const toggleSetup = (id) => {
     setExpandedSetupIds((prev) =>
@@ -161,6 +234,18 @@ export default function VaultPage() {
       return haystack.includes(q);
     });
   }, [activeCategory, searchQuery, savedIds]);
+
+  const visibleResources = showAll
+    ? filteredResources
+    : filteredResources.slice(0, INITIAL_VISIBLE);
+  const hiddenCount = Math.max(0, filteredResources.length - INITIAL_VISIBLE);
+
+  const suggestCategories = [
+    { value: "UI Components", label: t.vault.tabs.components },
+    { value: "Design to Code", label: t.vault.tabs.designToCode },
+    { value: "Vibe Coding & AI", label: t.vault.tabs.vibeCoding },
+    { value: "Inspiration & Assets", label: t.vault.tabs.inspiration },
+  ];
 
   return (
     <div
@@ -288,7 +373,7 @@ export default function VaultPage() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
           >
             <AnimatePresence mode="popLayout">
-              {filteredResources.map((item) => {
+              {visibleResources.map((item) => {
                 const isSaved = savedIds.includes(item.id);
                 const isCopied = copiedId === item.id;
                 const isSelected = selectedId === item.id;
@@ -544,6 +629,228 @@ export default function VaultPage() {
             </AnimatePresence>
           </motion.div>
         )}
+
+        {/* Show More / Show Less Toggle */}
+        {hiddenCount > 0 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-[#0c1228] border border-slate-200 dark:border-cyan-500/30 text-sky-700 dark:text-cyan-300 font-semibold text-sm hover:border-[#0D99FF] hover:shadow-[0_0_24px_-6px_rgba(13,153,255,0.4)] transition-all cursor-pointer active:scale-95"
+            >
+              <span>
+                {showAll ? t.vault.showLess : t.vault.showMore(hiddenCount)}
+              </span>
+              <LuChevronDown
+                className={`w-4 h-4 transition-transform duration-300 ${
+                  showAll ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+        )}
+
+        {/* Community Tool Suggestion Section */}
+        <section className="mt-16 sm:mt-20">
+          {/* Toast Notification */}
+          <AnimatePresence>
+            {suggestSubmitted && (
+              <motion.div
+                initial={{ y: -40, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -40, opacity: 0 }}
+                transition={{ duration: 0.4 }}
+                className="fixed top-5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white px-6 py-3 rounded-xl shadow-xl z-50 flex items-center gap-3"
+              >
+                <span className="text-lg">✅</span>
+                <span className="text-sm font-medium">
+                  {t.vault.suggest.toastSuccess}
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="relative rounded-3xl border border-dashed border-sky-400/50 dark:border-cyan-500/30 bg-white/90 dark:bg-[#090f24]/90 backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-sm dark:shadow-[0_0_40px_-15px_rgba(6,182,212,0.18)]">
+            {/* Figma Corner Selection Handles */}
+            <span className="absolute -top-1 -left-1 w-2.5 h-2.5 bg-white dark:bg-[#050a1b] border border-[#0D99FF] rounded-[2px]" />
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-white dark:bg-[#050a1b] border border-[#0D99FF] rounded-[2px]" />
+            <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 bg-white dark:bg-[#050a1b] border border-[#0D99FF] rounded-[2px]" />
+            <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-white dark:bg-[#050a1b] border border-[#0D99FF] rounded-[2px]" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left: UX Writing & Contributor Credit Note */}
+              <div className="lg:col-span-5 space-y-4">
+                <span
+                  dir="ltr"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-100 text-sky-700 border border-sky-200 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-400/30"
+                >
+                  <LuSparkles className="w-3.5 h-3.5" />
+                  {t.vault.suggest.badge}
+                </span>
+
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                  {t.vault.suggest.titleLead}{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400">
+                    {t.vault.suggest.titleHighlight}
+                  </span>
+                </h2>
+
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {t.vault.suggest.subtitle}
+                </p>
+
+                <div className="rounded-2xl bg-sky-50 dark:bg-cyan-500/10 border border-sky-200 dark:border-cyan-500/25 p-4 text-xs sm:text-sm text-sky-900 dark:text-cyan-100 leading-relaxed">
+                  {t.vault.suggest.creditNote}
+                </div>
+              </div>
+
+              {/* Right: Suggestion Form */}
+              <form
+                onSubmit={handleSuggestSubmit}
+                className="lg:col-span-7 bg-[#F4F7FB] dark:bg-[#0e1530] border border-slate-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 space-y-4"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      {t.vault.suggest.nameLabel}
+                    </label>
+                    <input
+                      type="text"
+                      name="contributor_name"
+                      value={suggestName}
+                      onChange={(e) => setSuggestName(e.target.value)}
+                      required
+                      placeholder={t.vault.suggest.namePlaceholder}
+                      className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#171f3f] text-slate-900 dark:text-white placeholder:text-slate-400 text-sm outline-none border border-slate-200 dark:border-white/10 focus:border-[#0D99FF] focus:ring-2 focus:ring-[#0D99FF]/20 transition min-h-[44px]"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      {t.vault.suggest.urlLabel}
+                    </label>
+                    <input
+                      type="url"
+                      name="tool_url"
+                      dir="ltr"
+                      value={suggestUrl}
+                      onChange={(e) => setSuggestUrl(e.target.value)}
+                      required
+                      placeholder={t.vault.suggest.urlPlaceholder}
+                      className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#171f3f] text-slate-900 dark:text-white placeholder:text-slate-400 text-sm outline-none border border-slate-200 dark:border-white/10 focus:border-[#0D99FF] focus:ring-2 focus:ring-[#0D99FF]/20 transition min-h-[44px]"
+                    />
+                  </div>
+                </div>
+
+                {/* Custom Category Dropdown */}
+                <div className="space-y-1.5 relative">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    {t.vault.suggest.typeLabel}
+                  </label>
+                  <select
+                    name="tool_category"
+                    value={suggestType}
+                    onChange={(e) => setSuggestType(e.target.value)}
+                    required
+                    className="absolute opacity-0 w-0 h-0 pointer-events-none"
+                  >
+                    <option value="" disabled>
+                      {t.vault.suggest.typePlaceholder}
+                    </option>
+                    {suggestCategories.map((cat) => (
+                      <option key={cat.value} value={cat.value}>
+                        {cat.label}
+                      </option>
+                    ))}
+                  </select>
+
+                  <div
+                    onClick={() => setIsSuggestOpen((prev) => !prev)}
+                    className={`w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#171f3f] text-sm cursor-pointer border transition flex items-center justify-between min-h-[44px] ${
+                      isSuggestOpen
+                        ? "border-[#0D99FF] ring-2 ring-[#0D99FF]/20"
+                        : "border-slate-200 dark:border-white/10 hover:border-[#0D99FF]/50"
+                    }`}
+                  >
+                    <span
+                      className={
+                        suggestType === ""
+                          ? "text-slate-400"
+                          : "text-slate-900 dark:text-white font-medium"
+                      }
+                    >
+                      {suggestType === ""
+                        ? t.vault.suggest.typePlaceholder
+                        : suggestCategories.find((c) => c.value === suggestType)
+                            ?.label}
+                    </span>
+                    <LuChevronDown
+                      className={`w-4 h-4 text-sky-600 dark:text-cyan-400 transition-transform duration-200 ${
+                        isSuggestOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </div>
+
+                  <AnimatePresence>
+                    {isSuggestOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.16 }}
+                        className="absolute z-40 w-full mt-1.5 bg-white dark:bg-[#171f3f] border border-slate-200 dark:border-cyan-500/30 rounded-xl shadow-xl overflow-hidden"
+                      >
+                        {suggestCategories.map((cat) => (
+                          <div
+                            key={cat.value}
+                            onClick={() => {
+                              setSuggestType(cat.value);
+                              setIsSuggestOpen(false);
+                            }}
+                            className="px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-cyan-500/15 hover:text-sky-700 dark:hover:text-cyan-300 cursor-pointer transition-colors border-b border-slate-100 dark:border-white/5 last:border-b-0"
+                          >
+                            {cat.label}
+                          </div>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    {t.vault.suggest.noteLabel}
+                  </label>
+                  <textarea
+                    name="tool_note"
+                    rows={2}
+                    value={suggestNote}
+                    onChange={(e) => setSuggestNote(e.target.value)}
+                    placeholder={t.vault.suggest.notePlaceholder}
+                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#171f3f] text-slate-900 dark:text-white placeholder:text-slate-400 text-sm outline-none border border-slate-200 dark:border-white/10 focus:border-[#0D99FF] focus:ring-2 focus:ring-[#0D99FF]/20 transition resize-none"
+                  />
+                </div>
+
+                {suggestError && (
+                  <p className="text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-xl px-3 py-2">
+                    {suggestError}
+                  </p>
+                )}
+
+                <FigJamSubmitButton
+                  label={t.vault.suggest.submit}
+                  sendingLabel={
+                    isAr ? "جاري إرسال الاقتراح" : "Sending to Vault"
+                  }
+                  sentLabel={isAr ? "تم الإرسال بنجاح!" : "Sent to Vault!"}
+                  submitting={suggestSubmitting}
+                  submitted={suggestSubmitted}
+                  isAr={isAr}
+                />
+              </form>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );
