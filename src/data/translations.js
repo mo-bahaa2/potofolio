@@ -31,6 +31,25 @@ export const translations = {
       experienceTitle: "الخبرات",
       experiences: [
         {
+          role: "مشاريع حرة وشركات ناشئة — UI/UX & Full-Stack",
+          period: "2026",
+          company: "Startup & Freelance",
+          bullets: [
+            {
+              lead: "وِدي (WEDI) — من هنا لهنالك (Startup · Product Designer — UI/UX):",
+              text: "منصة نقل عند الطلب بتربط العملاء بسائقين عربيات ربع نقل موثّقين لنقل العفش والبضائع مع توثيق حالة المنقولات قبل النقل وعند التسليم. قمت بتحليل المتطلبات والمنافسين، تحديد نطاق الـ MVP، بناء الـ Information Architecture والـ User Flows (العميل، السائق، ولوحة الإدارة)، تصميم حالات الاستثناءات (الإلغاء، فشل الدفع، النزاعات)، توحيد الهوية والمكونات، وتجهيز حالات الواجهات لفريق الـ Front-End.",
+            },
+            {
+              lead: "مجلة Minders — تجربة قراءة شبيهة بالتطبيقات (UI/UX & Full-Stack):",
+              text: "صممت وطوّرت تجربة قراءة رقمية تفاعلية (App-like PWA) بالكامل من الـ UI/UX حتى التنفيذ Full-Stack باستخدام React وTypeScript وTailwind وFramer Motion.",
+            },
+            {
+              lead: "أمان — تطبيق الإبلاغ عن المفقودين (UI/UX):",
+              text: "صممت تجربة المستخدم وواجهات التطبيق (+30 شاشة) لتسهيل الإبلاغ عن المفقودين والبحث عنهم بخطوات واضحة وسريعة في المواقف الحرجة.",
+            },
+          ],
+        },
+        {
           role: "متدرب تصميم واجهات وتجربة مستخدم (UI/UX Intern)",
           period: "28 ديسمبر 2025 - 28 مارس 2026 (3 شهور)",
           company: "V.CONNCT",
@@ -375,6 +394,25 @@ export const translations = {
       bio3: "With a strong eye for detail and a deep interest in user psychology, I aim to design products that are not just beautiful — but meaningful and easy to use.",
       experienceTitle: "Experience",
       experiences: [
+        {
+          role: "Freelance & Startup Projects — UI/UX & Full-Stack",
+          period: "2026",
+          company: "Startup & Freelance",
+          bullets: [
+            {
+              lead: "WEDI — On-Demand Moving Platform (Startup · Product Designer — UI/UX):",
+              text: "On-demand moving platform connecting customers with verified pickup-truck drivers for furniture & cargo transport, documenting item condition before pickup and at delivery. Conducted product & competitor analysis, defined MVP scope, built Information Architecture and User Flows (Customer, Driver, and Admin Dashboard), designed edge cases (cancellations, payment failures, disputes), unified the design system, and prepared interaction specs for the Front-End team.",
+            },
+            {
+              lead: "Minders Magazine — App-like Reading Experience (UI/UX & Full-Stack):",
+              text: "Designed and engineered an app-like digital magazine (PWA) end-to-end from UI/UX to Full-Stack implementation using React, TypeScript, Tailwind CSS, and Framer Motion.",
+            },
+            {
+              lead: "Aman — Missing Person Reporting App (UI/UX):",
+              text: "Designed the end-to-end user experience and 30+ mobile UI screens to streamline reporting and searching for missing persons in urgent situations.",
+            },
+          ],
+        },
         {
           role: "UI/UX Designer Intern",
           period: "28 Dec 2025 - 28 Mar 2026 (3 months)",
