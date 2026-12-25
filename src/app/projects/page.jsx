@@ -37,6 +37,18 @@ export default function Projects({ isHome = false }) {
 
   const portfolioProjects = [
     {
+      id: "new-wedi",
+      src: "/Wady/cover.png",
+      name: "WEDI — On-Demand Moving & Cargo Platform",
+      nameAr: "وِدي (WEDI) — من هنا لهنالك",
+      demo: "/projects/wedi",
+      github: null,
+      type: "freelance",
+      category: "UI/UX",
+      skills: ["Product Design", "Brand Identity", "90+ Screens", "Business Model", "Admin Dashboard"],
+      isInternal: true,
+    },
+    {
       id: "new-minders",
       src: "/magazine_minders.png",
       name: "Minders Magazine — App-like Reading Experience",
@@ -224,7 +236,7 @@ export default function Projects({ isHome = false }) {
 
   const filteredProjects = portfolioProjects.filter((project) => {
     if (isHome) {
-      return ["new-minders", "new-1", "new-3"].includes(project.id);
+      return ["new-wedi", "new-minders", "new-3"].includes(project.id);
     }
 
     if (activeFilter !== "all" && project.type !== activeFilter) return false;

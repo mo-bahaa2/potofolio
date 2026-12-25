@@ -8,6 +8,12 @@ import { useApp } from "../context/AppContext";
 
 const projectFolderFiles = [
   {
+    name: "WEDI (وِدي)",
+    meta: "Brand · 90+ UI/UX",
+    image: "/Wady/cover.png",
+    href: "/projects/wedi",
+  },
+  {
     name: "Minders Magazine",
     meta: "React · Framer",
     image: "/magazine_minders.png",
@@ -24,12 +30,6 @@ const projectFolderFiles = [
     meta: "Missing Person UI/UX",
     image: "/AMAN.png",
     href: "/projects/aman",
-  },
-  {
-    name: "Soria News",
-    meta: "Mobile UI/UX",
-    image: "/Frame 190.png",
-    href: "/projects",
   },
 ];
 
