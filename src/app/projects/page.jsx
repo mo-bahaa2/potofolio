@@ -44,8 +44,8 @@ export default function Projects({ isHome = false }) {
       demo: "/projects/wedi",
       github: null,
       type: "freelance",
-      category: "UI/UX",
-      skills: ["Product Design", "Brand Identity", "90+ Screens", "Business Model", "Admin Dashboard"],
+      category: ["UI/UX", "Front-End"],
+      skills: ["Product Design", "Front-End", "Brand Identity", "90+ Screens", "Admin Dashboard"],
       isInternal: true,
     },
     {

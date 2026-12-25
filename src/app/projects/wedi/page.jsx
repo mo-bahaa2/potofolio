@@ -81,7 +81,7 @@ export default function WediProject() {
         title: "وِدي (WEDI) — من هنا لهنالك",
         subtitle:
           "منصة نقل عند الطلب · بناء الهوية الكاملة (الاسم واللوجو والألوان) + نموذج العمل + +90 شاشة للموبايل ولوحة الإدارة",
-        badges: ["Freelance Startup", "Product Designer — UI/UX", "+90 Screens", "Brand Identity", "Business Model"],
+        badges: ["Freelance Startup", "Product Designer & Front-End Developer", "+90 Screens", "Brand Identity", "Business Model"],
         caseStudyTitle: "دراسة الحالة قيد التجهيز — هتنزل قريب",
         caseStudyBody:
           "العميل جالي بالفكرة بس من غير اسم ولا لوجو ولا ألوان ولا خطة بيزنس — بنيت ليه الهوية البصرية الكاملة (Brand Identity)، واختيار اسم «وِدي» واللوجو، ونموذج العمل واستراتيجية المنتج، وصممت أكثر من 90 شاشة للموبايل ولوحة تحكم الإدارة. الـ Case Study الكاملة بتتجهز حالياً وهتنزل قريب، وتقدر تشوف تحت ملخص الفكرة والقرارات وأهم الشاشات.",
@@ -90,14 +90,14 @@ export default function WediProject() {
           "وِدي منصة نقل عند الطلب بتربط الأشخاص اللي محتاجين ينقلوا عفش أو بضائع أو أغراض شخصية بسائقين عربيات ربع نقل موثّقين. العميل بيحدد مكان الاستلام والتسليم، ويوضح طبيعة الحمولة، ويستقبل عروض من السائقين ويختار العرض المناسب ليه.",
         ideaP2:
           "الفكرة مش بس تسهيل طلب عربية نقل، لكن إن العميل يبقى عارف هينقل مع مين، هيدفع كام، وإزاي يتابع الرحلة ويتأكد من سلامة حاجته من الاستلام للتسليم — مع توثيق حالة المنقولات بالصور قبل النقل وعند التسليم لحسم أي خلاف.",
-        roleTitle: "دوري في المشروع (Product Designer — UI/UX & Strategy)",
+        roleTitle: "دوري في المشروع (Product Designer & Front-End Developer)",
         roleBullets: [
           "ابتكار الاسم «وِدي»، تصميم اللوجو وبناء الهوية البصرية الكاملة (Brand Identity) ونظام الألوان والخطوط (Tajawal RTL-first).",
           "بناء نموذج العمل (Business Model) واستراتيجية المنتج وتحليل المنافسين (مثل منصة نقلة).",
           "تحديد نطاق الـ MVP وفصل الوظائف الأساسية عن المراحل المستقبلية.",
           "بناء الـ Information Architecture والـ User Flows للعميل والسائق ولوحة الإدارة.",
           "تصميم حالات الرحلة والاستثناءات (الإلغاء، فشل الدفع عبر Paymob، والنزاعات).",
-          "تصميم +90 شاشة (تطبيق الموبايل + لوحة الإدارة Web) وتجهيز حالات التفاعل لفريق الـ Front-End.",
+          "تصميم +90 شاشة (تطبيق الموبايل + لوحة الإدارة Web) وتطوير واجهات الـ Front-End التفاعلية.",
         ],
         usersTitle: "المستخدمون الأساسيون ونطاق الـ MVP",
         users: [
@@ -165,7 +165,7 @@ export default function WediProject() {
         title: "WEDI (وِدي) — On-Demand Moving Platform",
         subtitle:
           "Built from scratch: Naming, Logo & Full Brand Identity + Business Model & Strategy + 90+ Mobile & Admin Screens",
-        badges: ["Freelance Startup", "Product Designer — UI/UX", "+90 Screens", "Brand Identity", "Business Model"],
+        badges: ["Freelance Startup", "Product Designer & Front-End Developer", "+90 Screens", "Brand Identity", "Business Model"],
         caseStudyTitle: "Full Case Study Coming Soon",
         caseStudyBody:
           "The founder came with only an idea — no name, no logo, no brand colors, and no business model. I crafted the full Brand Identity (naming WEDI, logo, colors, RTL typography), designed the Business Model & Strategy, and delivered 90+ Mobile & Admin Dashboard screens. The full Behance Case Study is currently being finalized and will be published soon.",
@@ -174,14 +174,14 @@ export default function WediProject() {
           "WEDI is an on-demand moving platform connecting people who need to move furniture, goods, or personal items with verified pickup-truck drivers. Customers set pickup and drop-off points, describe the cargo, receive driver bids, and choose the best offer.",
         ideaP2:
           "Beyond booking a truck, WEDI ensures customers know who they're moving with, how much they'll pay, and documents item condition with photos before pickup and at delivery to prevent disputes.",
-        roleTitle: "My Role (Product Designer — UI/UX & Strategy)",
+        roleTitle: "My Role (Product Designer & Front-End Developer)",
         roleBullets: [
           "Created the brand name (WEDI), logo, and full Brand Identity (Tajawal RTL-first typography & color system).",
           "Defined the Business Model, product strategy, and competitor benchmarking (including Nakla).",
           "Scoped the MVP clearly, separating core launch features from future phases.",
           "Designed Information Architecture and end-to-end User Flows for Customer, Driver, and Admin.",
           "Handled real-world edge cases: cancellations, Paymob payment failures, and cargo disputes.",
-          "Delivered 90+ high-fidelity screens (Mobile App + Web Admin) with interaction specs for Front-End.",
+          "Delivered 90+ high-fidelity screens (Mobile App + Web Admin) and developed Front-End interfaces.",
         ],
         usersTitle: "Core Users & MVP Scope",
         users: [
@@ -287,14 +287,12 @@ export default function WediProject() {
             </h2>
           </div>
 
-          {/* Cover Image */}
-          <div className="w-full aspect-video md:aspect-[21/9] relative rounded-2xl overflow-hidden mb-10 shadow-[0_0_30px_rgba(255,104,53,0.12)] border border-slate-200 dark:border-white/10">
-            <Image
+          {/* Cover Image (Full Natural Aspect Ratio) */}
+          <div className="w-full rounded-2xl overflow-hidden mb-10 shadow-[0_0_30px_rgba(255,104,53,0.12)] border border-slate-200 dark:border-white/10 bg-[#F2F4F8] dark:bg-slate-900">
+            <img
               src="/Wady/cover.png"
               alt="WEDI Cover"
-              fill
-              className="object-cover"
-              priority
+              className="w-full h-auto block"
             />
           </div>
 

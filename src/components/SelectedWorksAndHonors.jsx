@@ -8,16 +8,10 @@ import { useApp } from "../context/AppContext";
 
 const projectFolderFiles = [
   {
-    name: "WEDI (وِدي)",
-    meta: "Brand · 90+ UI/UX",
-    image: "/Wady/cover.png",
-    href: "/projects/wedi",
-  },
-  {
-    name: "Minders Magazine",
-    meta: "React · Framer",
-    image: "/magazine_minders.png",
-    href: "https://minders-magazine.vercel.app/",
+    name: "Aman App",
+    meta: "Missing Person UI/UX",
+    image: "/AMAN.png",
+    href: "/projects/aman",
   },
   {
     name: "EduBot Platform",
@@ -26,10 +20,16 @@ const projectFolderFiles = [
     href: "https://www.behance.net/gallery/258523873/Edu-Bot",
   },
   {
-    name: "Aman App",
-    meta: "Missing Person UI/UX",
-    image: "/AMAN.png",
-    href: "/projects/aman",
+    name: "Minders Magazine",
+    meta: "React · Framer",
+    image: "/magazine_minders.png",
+    href: "https://minders-magazine.vercel.app/",
+  },
+  {
+    name: "WEDI (وِدي)",
+    meta: "Brand · 90+ UI/UX",
+    image: "/Wady/cover.png",
+    href: "/projects/wedi",
   },
 ];
 

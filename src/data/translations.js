@@ -36,8 +36,8 @@ export const translations = {
           company: "Startup & Freelance",
           bullets: [
             {
-              lead: "وِدي (WEDI) — من هنا لهنالك (Startup · Product Designer — UI/UX):",
-              text: "منصة نقل عند الطلب بتربط العملاء بسائقين عربيات ربع نقل موثّقين لنقل العفش والبضائع مع توثيق حالة المنقولات قبل النقل وعند التسليم. قمت بتحليل المتطلبات والمنافسين، تحديد نطاق الـ MVP، بناء الـ Information Architecture والـ User Flows (العميل، السائق، ولوحة الإدارة)، تصميم حالات الاستثناءات (الإلغاء، فشل الدفع، النزاعات)، توحيد الهوية والمكونات، وتجهيز حالات الواجهات لفريق الـ Front-End.",
+              lead: "وِدي (WEDI) — من هنا لهنالك (Startup · Product Designer & Front-End Developer):",
+              text: "منصة نقل عند الطلب بتربط العملاء بسائقين عربيات ربع نقل موثّقين لنقل العفش والبضائع مع توثيق حالة المنقولات قبل النقل وعند التسليم. قمت بتحليل المتطلبات والمنافسين، تحديد نطاق الـ MVP، بناء الـ Information Architecture والـ User Flows (العميل، السائق، ولوحة الإدارة)، تصميم حالات الاستثناءات، توحيد الهوية والمكونات، بالإضافة إلى تطوير واجهات الـ Front-End للمنصة.",
             },
             {
               lead: "مجلة Minders — تجربة قراءة شبيهة بالتطبيقات (UI/UX & Full-Stack):",
@@ -400,8 +400,8 @@ export const translations = {
           company: "Startup & Freelance",
           bullets: [
             {
-              lead: "WEDI — On-Demand Moving Platform (Startup · Product Designer — UI/UX):",
-              text: "On-demand moving platform connecting customers with verified pickup-truck drivers for furniture & cargo transport, documenting item condition before pickup and at delivery. Conducted product & competitor analysis, defined MVP scope, built Information Architecture and User Flows (Customer, Driver, and Admin Dashboard), designed edge cases (cancellations, payment failures, disputes), unified the design system, and prepared interaction specs for the Front-End team.",
+              lead: "WEDI — On-Demand Moving Platform (Startup · Product Designer & Front-End Developer):",
+              text: "On-demand moving platform connecting customers with verified pickup-truck drivers for furniture & cargo transport, documenting item condition before pickup and at delivery. Conducted product & competitor analysis, defined MVP scope, built Information Architecture and User Flows (Customer, Driver, and Admin Dashboard), designed edge cases, unified the design system, and developed Front-End interfaces for the platform.",
             },
             {
               lead: "Minders Magazine — App-like Reading Experience (UI/UX & Full-Stack):",
